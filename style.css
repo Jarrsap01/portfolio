@@ -269,7 +269,7 @@ body {
     text-decoration: none;
     color: white;
     background-color: #1f1f1f;
-    border-radius: 5px;
+    border-radius: 0;
     font-family: monospace;
 }
 
@@ -605,7 +605,7 @@ body.dark-mode .music-toggle img {
     object-fit: cover;
     filter: grayscale(100%);
     outline: 2px solid #1f1f1f;
-    border-radius: 12px;
+    border-radius: 0;
 }
 
 .container li {
@@ -731,7 +731,7 @@ body.dark-mode .music-toggle img {
     padding: 24px;
     outline: 2px solid #1f1f1f;
     background: #fff;
-    border-radius: 12px;
+    border-radius: 0;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
@@ -763,7 +763,7 @@ body.dark-mode .music-toggle img {
 .hobby-card {
     padding: 28px;
     outline: 2px solid #1f1f1f;
-    border-radius: 12px;
+    border-radius: 0;
     background: #fff;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
@@ -815,7 +815,7 @@ body.dark-mode .music-toggle img {
     width: 100%;
     height: min(58vh, 480px);
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 0;
     background: transparent;
     will-change: transform, opacity;
 }
@@ -900,7 +900,7 @@ body.dark-mode .music-toggle img {
     max-height: min(58vh, 480px);
     margin: 0 auto;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 0;
 }
 
 .graphic-design-description {
@@ -1172,7 +1172,7 @@ footer {
     padding: 20px;
     width: 100%;
     max-width: none;
-    border-radius: 10px;
+    border-radius: 0;
     box-shadow: 5px 2px 1px rgba(0, 0, 0, 0.1);
     margin-bottom: 0;
 }
@@ -1189,7 +1189,7 @@ footer {
     width: 100%;
     height: 250px;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 0;
 }
 
 .brother-bot-images {
@@ -1613,7 +1613,7 @@ footer {
         padding: 8px;
         background: #f1efef;
         border: 1px solid rgba(0, 0, 0, 0.15);
-        border-radius: 8px;
+        border-radius: 0;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         list-style: none;
     }
