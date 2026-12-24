@@ -1,24 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Jarrs Portofolio</title>
+    <title>Portofolio Jarrs_ap</title>
 </head>
 
 <body class="start-page">
+    <button class="language-toggle start-language-toggle" type="button" aria-label="Ganti bahasa ke English">EN</button>
     <main class="body">
         <div class="hero-text">
-            <h1>My Portofolio</h1>
-            <a href="project.html" class="btn-group start-link" aria-label="Get Started, buka halaman utama">
-                <span class="btn">Get Started</span>
+            <h1 data-start-i18n="title">Portofolio Saya</h1>
+            <a href="project.html" class="btn-group start-link" aria-label="Mulai, buka halaman utama">
+                <span class="btn" data-start-i18n="start">Mulai</span>
                 <img class="start-arrow" src="Assets/arrow-down-white.png" alt="">
             </a>
         </div>
     </main>
-    <p class="start-copyright">© 2026 Jarrs_ap. All rights reserved.</p>
+    <p class="start-copyright" data-start-i18n="copyright">© 2026 Jarrs_ap. Hak cipta dilindungi.</p>
+    <script>
+        const startTranslations = {
+            id: {
+                title: "Portofolio Saya",
+                start: "Mulai",
+                startLabel: "Mulai, buka halaman utama",
+                copyright: "© 2026 Jarrs_ap. Hak cipta dilindungi.",
+                switchLanguage: "Ganti bahasa ke English",
+                pageTitle: "Portofolio Jarrs_ap"
+            },
+            en: {
+                title: "My Portfolio",
+                start: "Get Started",
+                startLabel: "Get Started, open the main page",
+                copyright: "© 2026 Jarrs_ap. All rights reserved.",
+                switchLanguage: "Switch language to Indonesian",
+                pageTitle: "Jarrs_ap Portfolio"
+            }
+        };
+        const startLanguageToggle = document.querySelector(".start-language-toggle");
+        const applyStartLanguage = (language) => {
+            document.documentElement.lang = language;
+            document.title = startTranslations[language].pageTitle;
+            document.querySelectorAll("[data-start-i18n]").forEach((element) => {
+                element.textContent = startTranslations[language][element.dataset.startI18n];
+            });
+            const nextLanguage = language === "id" ? "en" : "id";
+            startLanguageToggle.textContent = nextLanguage.toUpperCase();
+            startLanguageToggle.setAttribute("aria-label", startTranslations[language].switchLanguage);
+            document.querySelector(".start-link").setAttribute("aria-label", startTranslations[language].startLabel);
+        };
+
+        let startLanguage = "id";
+        try {
+            const storedLanguage = window.localStorage.getItem("portfolio-language");
+            if (storedLanguage === "en" || storedLanguage === "id") {
+                startLanguage = storedLanguage;
+            }
+        } catch (error) {
+            console.error("Preferensi bahasa tidak dapat dibaca.", error);
+        }
+        applyStartLanguage(startLanguage);
+
+        startLanguageToggle.addEventListener("click", () => {
+            if (startLanguageToggle.classList.contains("is-changing")) return;
+            startLanguageToggle.classList.add("is-changing");
+            window.setTimeout(() => {
+                startLanguage = startLanguage === "id" ? "en" : "id";
+                applyStartLanguage(startLanguage);
+                try {
+                    window.localStorage.setItem("portfolio-language", startLanguage);
+                } catch (error) {
+                    console.error("Preferensi bahasa tidak dapat disimpan.", error);
+                }
+                startLanguageToggle.classList.remove("is-changing");
+            }, 120);
+        });
+    </script>
 </body>
 
 </html>
