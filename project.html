@@ -152,7 +152,7 @@
 
             <div class="gambar">
                 <div class="gambar-grid">
-                    <div class="gambaR">
+                    <div class="gambaR" data-project-detail="bot">
                         <h1 data-i18n="project-bot-title">Brother - Bot</h1>
                         <div class="brother-bot-images">
                             <img src="Assets/brother-bot-posts.png" alt="Daftar posting dan notifikasi dari BROTHER - Bot di Discord" data-i18n-alt="project-bot-posts-alt">
@@ -165,7 +165,7 @@
                             <button class="project-action project-action-detail project-detail-button" type="button" data-i18n="project-detail">DETAIL</button>
                         </div>
                     </div>
-                    <div class="gambaR">
+                    <div class="gambaR" data-project-detail="lightroom">
                         <h1 data-i18n="lightroom-title">Situs Web Preset Lightroom (Jarrs Studio)</h1>
                         <img src="Assets/bagus.PNG" alt="Galeri preset Lightroom Jarrs Studio" data-i18n-alt="lightroom-alt">
                         <p class="project-description" data-i18n="lightroom-description">Galeri seluruh preset Lightroom yang tersedia di Jarrs Studio.</p>
@@ -175,7 +175,7 @@
                             <button class="project-action project-action-detail project-detail-button" type="button" data-i18n="project-detail">DETAIL</button>
                         </div>
                     </div>
-                    <div class="gambaR">
+                    <div class="gambaR" data-project-detail="library">
                         <h1 data-i18n="school-library-title">Situs Web Perpustakaan SDN Pengaron 2</h1>
                         <img src="Assets/sdn-pengaron-library.png" alt="Tampilan situs web Perpustakaan SDN Pengaron 2" data-i18n-alt="school-library-preview-alt">
                         <p class="project-description" data-i18n="school-library-description">Situs web perpustakaan SDN Pengaron 2 yang memuat katalog buku, panduan peminjaman, informasi layanan, dan berita literasi.</p>
@@ -200,7 +200,7 @@
                 </form>
             </div>
             <div class="project-details-images"></div>
-            <p id="project-details-description" class="project-details-description"></p>
+            <div id="project-details-description" class="project-details-description"></div>
         </dialog>
 
         <div class="pendidikan">
@@ -721,19 +721,96 @@
         const projectDetailsTitle = projectDetailsDialog.querySelector("#project-details-title");
         const projectDetailsImages = projectDetailsDialog.querySelector(".project-details-images");
         const projectDetailsDescription = projectDetailsDialog.querySelector("#project-details-description");
+        const projectDetailContent = {
+            id: {
+                bot: `
+                    <section class="project-detail-section">
+                        <p>Bot Discord untuk server 3 BROTHER GAMING yang memberi tahu anggota saat ada video YouTube baru. Bot memeriksa channel secara berkala, lalu mengirimkan notifikasi berisi judul, thumbnail, cuplikan deskripsi, waktu terbit, dan link video.</p>
+                    </section>
+                    <section class="project-detail-section">
+                        <h3>Fitur</h3>
+                        <ul>
+                            <li>Pengecekan video baru otomatis sesuai interval yang diatur</li>
+                            <li>Mendukung channel teks dan channel forum, termasuk pemilihan tag yang sesuai di forum</li>
+                            <li>Perintah <code>/cek</code> untuk menampilkan video terbaru kapan saja</li>
+                            <li>Mention role (opsional)</li>
+                            <li>Menyimpan ID video terakhir agar notifikasi tidak terkirim berulang</li>
+                        </ul>
+                    </section>
+                    <p class="project-detail-technologies"><strong>Teknologi:</strong> JavaScript, Node.js, discord.js v14, YouTube Data API v3</p>
+                `,
+                lightroom: `
+                    <section class="project-detail-section">
+                        <p>Galeri preset Lightroom dari Jarrs Studio. Setiap preset ditampilkan dalam kartu dengan perbandingan <em>before–after</em>, sehingga pengunjung bisa melihat perubahan warna pada foto.</p>
+                    </section>
+                    <section class="project-detail-section">
+                        <h3>Fitur</h3>
+                        <ul>
+                            <li>Galeri preset seperti VOLKOV, Mystic Amber, Bliss After Rain, dan Vice City</li>
+                            <li>Slider perbandingan sebelum dan sesudah</li>
+                            <li>Kutipan bertema fotografi di kartu preset</li>
+                            <li>Kuis fotografi interaktif</li>
+                        </ul>
+                    </section>
+                `,
+                library: `
+                    <section class="project-detail-section">
+                        <p>Situs web perpustakaan sekolah yang memuat katalog buku, layanan peminjaman, tata tertib, kegiatan, dan kontak.</p>
+                        <p class="project-detail-role"><strong>Peran saya:</strong> <em>Deployment</em>, yaitu menerbitkan situs ke GitHub Pages agar dapat diakses secara online.</p>
+                    </section>
+                `
+            },
+            en: {
+                bot: `
+                    <section class="project-detail-section">
+                        <p>A Discord bot for the 3 BROTHER GAMING server that informs members whenever a new YouTube video is published. The bot checks the channel periodically and sends notifications containing the title, thumbnail, description excerpt, publication time, and video link.</p>
+                    </section>
+                    <section class="project-detail-section">
+                        <h3>Features</h3>
+                        <ul>
+                            <li>Automatic new-video checks at a configured interval</li>
+                            <li>Support for text and forum channels, including forum tag selection</li>
+                            <li>The <code>/cek</code> command to display the latest video at any time</li>
+                            <li>Optional role mentions</li>
+                            <li>Saves the latest video ID to prevent duplicate notifications</li>
+                        </ul>
+                    </section>
+                    <p class="project-detail-technologies"><strong>Technologies:</strong> JavaScript, Node.js, discord.js v14, YouTube Data API v3</p>
+                `,
+                lightroom: `
+                    <section class="project-detail-section">
+                        <p>A Lightroom preset gallery from Jarrs Studio. Each preset is displayed in a card with a <em>before–after</em> comparison so visitors can see the color changes applied to a photo.</p>
+                    </section>
+                    <section class="project-detail-section">
+                        <h3>Features</h3>
+                        <ul>
+                            <li>Preset gallery featuring VOLKOV, Mystic Amber, Bliss After Rain, and Vice City</li>
+                            <li>Before-and-after comparison slider</li>
+                            <li>Photography-themed preset card quotes</li>
+                            <li>Interactive photography quiz</li>
+                        </ul>
+                    </section>
+                `,
+                library: `
+                    <section class="project-detail-section">
+                        <p>A school library website featuring a book catalog, borrowing service, rules, activities, and contact information.</p>
+                        <p class="project-detail-role"><strong>My role:</strong> <em>Deployment</em>, publishing the website through GitHub Pages so it can be accessed online.</p>
+                    </section>
+                `
+            }
+        };
 
         document.querySelectorAll(".project-detail-button").forEach((button) => {
             button.addEventListener("click", () => {
                 const projectCard = button.closest(".gambaR");
                 const projectTitle = projectCard && projectCard.querySelector("h1");
-                const projectDescription = projectCard && projectCard.querySelector(".project-description");
-                if (!projectCard || !projectTitle || !projectDescription) {
+                if (!projectCard || !projectTitle) {
                     console.error("Konten detail proyek tidak dapat ditemukan untuk tombol yang dipilih.");
                     return;
                 }
 
                 projectDetailsTitle.textContent = projectTitle.textContent;
-                projectDetailsDescription.textContent = projectDescription.textContent;
+                projectDetailsDescription.innerHTML = projectDetailContent[savedLanguage][projectCard.dataset.projectDetail];
                 projectDetailsImages.replaceChildren(
                     ...Array.from(projectCard.querySelectorAll("img"), (image) => image.cloneNode(true))
                 );
