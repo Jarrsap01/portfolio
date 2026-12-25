@@ -1234,6 +1234,20 @@ footer {
     border-radius: 0;
 }
 
+.ama-kitchen-preview-frame {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.gambaR img.ama-kitchen-preview {
+    display: block;
+    width: 112%;
+    height: 100%;
+    max-width: none;
+    object-position: left center;
+}
+
 .brother-bot-images {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(90px, 0.8fr);
